@@ -23,9 +23,9 @@
       ./modules/aliases.nix
       ./modules/overlays.nix
       ./modules/shell.nix
+      ./modules/calendar.nix
       
       # CTF Modules
-      ./modules/ctf/default.nix
     ];
 
   # Bootloader.
@@ -92,15 +92,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05"; # Did you read the comment?
-
-  # ==========================================
-  # CTF Module Configuration
-  # ==========================================
-  ctf.forensics.enable = true;
-  ctf.osint.enable = true;
-  ctf.reversing.enable = true;
-  ctf.networking.enable = true;
-  ctf.crypto.enable = true;
-  ctf.web.enable = true;
-  ctf.utilities.enable = true;
 }

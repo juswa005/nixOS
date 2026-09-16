@@ -12,6 +12,7 @@
     dcd = "docker compose down"; 
     fz = "fzf --preview='bat --style=plain --color=always {}'";
     f = "frieren";
+    ctf = "/home/amiel/Documents/H4G_26/start_ctf.sh";
 
 
     # System update

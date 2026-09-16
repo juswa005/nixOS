@@ -57,12 +57,8 @@
     killall
     zellij
     opencode
+    lowfi
 
-
-    # python packages
-    (python3.withPackages (ps: with ps; [
-      # Python packages moved to ctf/utilities.nix
-    ]))
 
     # Hyprland & Wayland Environment
     waybar
@@ -113,6 +109,7 @@
     nasm
     obsidian
     nautilus
+    anki
 
 
     # Theming & Appearance
@@ -141,9 +138,10 @@
     librepcb
     fritzing
 
-    # CTF & Security Tools
-    # Note: These have been moved to the modular CTF configuration in /etc/nixos/modules/ctf/
-    # Enable them in configuration.nix via ctf.*.enable = true;
+    
+    kdePackages.kdenlive
+    python3
+    uv
   ];
 
 }

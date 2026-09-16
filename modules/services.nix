@@ -31,4 +31,10 @@
   # Automounting USB
   services.gvfs.enable = true;
   services.udisks2.enable = true;
+
+  # Local AI Models
+  services.ollama = {
+    enable = true;
+    acceleration = "cuda";
+  };
 }
