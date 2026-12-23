@@ -28,10 +28,15 @@
 
   environment.sessionVariables = {
     GTK_USE_PORTAL = "1";
+    XCURSOR_THEME = "NixIconCursorGoldilocks";
+    XCURSOR_SIZE = "24";
   };
 
   xdg.mime.defaultApplications = {
     "inode/directory" = "org.gnome.Nautilus.desktop";
+    "x-scheme-handler/http" = "brave-browser.desktop";
+    "x-scheme-handler/https" = "brave-browser.desktop";
+    "text/html" = "brave-browser.desktop";
   };
   # SSHASKPASS shit
   programs.ssh.askPassword = "";
@@ -62,9 +67,10 @@
     open = false;
     nvidiaSettings = true;
 
-    # Enable NVIDIA Runtime D3 (Automatic Sleep)
+    # Keep suspend/resume powerManagement enabled, but disable Runtime D3 finegrained sleep
+    # so gpu-unlock is not reset when the laptop dGPU idles
     powerManagement.enable = true;
-    powerManagement.finegrained = true;
+    powerManagement.finegrained = false;
 
     # Enable PRIME Offload and define your hardware IDs
     prime = {

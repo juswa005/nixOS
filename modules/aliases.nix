@@ -13,13 +13,14 @@
     fz = "fzf --preview='bat --style=plain --color=always {}'";
     f = "frieren";
     ctf = "/home/amiel/Documents/H4G_26/start_ctf.sh";
+    dm = "cd ~/Notebooks && python3 -m venv .venv && source .venv/bin/activate.fish && jupyter-notebook";
 
 
     # System update
-    nrs = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+    nrs = "nh os switch";
 
     # System Delete Garbage
-    ngc = "sudo nix-collect-garbage";
+    ngc = "nh clean all";
   };
 
   environment.systemPackages = [

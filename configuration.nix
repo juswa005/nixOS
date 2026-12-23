@@ -24,8 +24,12 @@
       ./modules/overlays.nix
       ./modules/shell.nix
       ./modules/calendar.nix
-      
-      # CTF Modules
+      ./modules/syncthing.nix
+      ./modules/gaming.nix
+      ./modules/gpu-unlock.nix
+      ./modules/battery.nix
+      ./modules/minecraft.nix
+      #./modules/mochi.nix
     ];
 
   # Bootloader.
@@ -38,7 +42,6 @@
   boot.plymouth.enable = true;
   boot.initrd.kernelModules = [ "amdgpu" ];
   boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
   boot.kernelParams = [
     "quiet"
     "rd.udev.log_level=3"
@@ -48,6 +51,9 @@
   
   # Use the latest kernel available in nixpkgs
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Support Windows filesystems out of the box
+  boot.supportedFilesystems = [ "ntfs" "exfat" ];
 
   # Set your time zone.
   time.timeZone = "Asia/Manila";
@@ -82,6 +88,12 @@
 
         # Add udev rules for PlatformIO/Arduino
       services.udev.packages = with pkgs; [ platformio-core.udev ];
+      
+      # Enable OpenSSH daemon
+      services.openssh.enable = true;
+
+      # Seamless sudo for wheel group to enable non-interactive rebuilds
+      security.sudo.wheelNeedsPassword = false;
       
 
 

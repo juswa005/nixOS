@@ -8,6 +8,12 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # nh (Nix helper): nicer rebuilds/garbage collection; used by the nrs and ngc aliases
+  programs.nh = {
+    enable = true;
+    flake = "/etc/nixos#nixos";
+  };
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -24,50 +30,42 @@
     starship
     zoxide
     fzf
-    eza
     dysk
     tree
     ncdu
     yazi
-    browsh
     lazygit
     qbittorrent-cli
     zoxide
-    lazydocker
     wifitui
     pulsemixer
     nvtopPackages.amd
     bat
-    stow
     tmux
-    glow
-    llmfit
-    ollama
     ffmpeg
     slurp
     unzip
     file-roller
     ngrok
-    superfile
     mpd
     ncmpcpp
     mpc
     cava
     pipes
     killall
-    zellij
-    opencode
     lowfi
+    eza
+    gnumake
+    claude-code
+    gimp
 
 
     # Hyprland & Wayland Environment
     waybar
-    quickshell
     dunst
     wofi
     hyprpaper
     swaybg
-
     wl-clipboard
     cliphist
     grim
@@ -90,29 +88,28 @@
     tailscale
     qbittorrent
     udiskie
+    wakeonlan
+    ethtool
+    lm_sensors
+    pciutils
 
     # Applications
+    appimage-run
     kitty
     gnome-calculator
-    localsend
     mpv
     onlyoffice-desktopeditors
-    gparted
-    parted
-    efibootmgr
     feh
     nicotine-plus
     supersonic
-    firefox
-    blender
-    cura-appimage
-    nasm
+    brave
     obsidian
     nautilus
     anki
-
+    firefox
 
     # Theming & Appearance
+    glib
     adwaita-icon-theme
     papirus-icon-theme
     gnome-themes-extra
@@ -140,8 +137,23 @@
 
     
     kdePackages.kdenlive
-    python3
+    (python3.withPackages (ps: with ps; [
+      jupyter
+      pandas
+      numpy
+      matplotlib
+      scipy
+      scikit-learn
+      requests
+    ]))
     uv
+
+    # Filesystem tools for NTFS and exFAT
+    ntfs3g
+    exfatprogs
+    gparted
+    parted
+    efibootmgr
   ];
 
 }
